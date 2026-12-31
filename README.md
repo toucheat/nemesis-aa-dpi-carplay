@@ -40,6 +40,8 @@ EPP 4.x is optional. While this package is installed, its saved sizes take prior
 
 NEMESIS applies three LivePatch steps after Improved. The Android Auto patch targets `HKMC_GPM.odex`. The CarPlay patches target `HKMC_DiPO.odex` and `libCarPlayCore.so`. The patch tool writes to NEMESIS output files and leaves the original system files intact. This repository contains no vehicle firmware or Improved binaries.
 
+The Android Auto and CarPlay patches replace the string `/data/nemesis/epp/settings` in the patched dex with `/data/nemesis/epp/aadpi.aa` or `/data/nemesis/epp/aadpi.cp`. Those paths sort between the neighbouring strings that Improved 1.0.31 adds, which the tool requires. `scripts/post.sh` links them to the app's `files/d` and `files/c` and `scripts/preun.sh` removes the links.
+
 ## Build
 
 On x86-64 Linux, install Java 21 with keytool, Bash, curl, OpenSSL, zip, unzip and sha256sum. Run `./build.sh` from the repository root. The script downloads pinned build tools, checks their hashes, runs the adjustment tests, signs the APK and writes a Store package and a USB installer to `dist/`.

@@ -45,7 +45,7 @@ public class Tool {
   int key=-1;
   for(int j=r;j<r+i(r-4)*2-4;j+=2)if(w(j)==0x31a&&w(j+2)<i(d+56)&&s(w(j+2)).equals("/data/nemesis/epp/settings"))key=w(j+2);
   check(key>=0);
-  String path=cp?"/data/data/kr.aa.d/files/c":"/data/data/kr.aa.d/files/d";
+  String path=cp?"/data/nemesis/epp/aadpi.cp":"/data/nemesis/epp/aadpi.aa";
   check((key==0||s(key-1).compareTo(path)<0)&&s(key+1).compareTo(path)>0&&s(key).length()==path.length());
   System.arraycopy(path.getBytes("UTF-8"),0,b,pos(key),path.length());
   // charAt(0) represents the requested DPI. Invalid or missing input defaults to 240.

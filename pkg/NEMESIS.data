@@ -10,6 +10,8 @@ detailed-desc="Choose a preset or fine-tune each display in steps of 1, 5 or 10.
 changelog="Added Store and app icons and clarified setup instructions."
 os=any
 models=any
+postinstall=scripts/post.sh
+preuninstall=scripts/preun.sh
 depends=usb-handler@>=1.17.4,projection.carplay-aa@>=1.0.31
 
 [app.0]
