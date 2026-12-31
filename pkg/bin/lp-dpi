@@ -1,0 +1,20 @@
+#!/system/bin/sh
+mode=aa
+if [ "$#" -eq 3 ]; then mode="$1"; shift; fi
+[ "$#" -eq 2 ] || exit 1
+[ -r "$1" ] && [ -s files/tool.jar ] || exit 1
+case "$2" in /system/*) exit 1;; esac
+if [ -z "${BOOTCLASSPATH:-}" ]; then
+ while read a b c; do
+  if [ "$a" = export ] && [ "$b" = BOOTCLASSPATH ]; then BOOTCLASSPATH="$c"; fi
+ done < /init.environ.rc
+fi
+[ -n "${BOOTCLASSPATH:-}" ] || exit 1
+export BOOTCLASSPATH
+D="$PWD/aa-dpi.$$"
+mkdir "$D" || exit 1
+trap 'rm -rf "$D"' EXIT
+mkdir "$D/dalvik-cache" || exit 1
+ANDROID_DATA="$D" /system/bin/dalvikvm -Xmx64m -cp files/tool.jar Tool "$1" "$2" "$mode"
+[ "$?" -eq 0 ] && [ -s "$2" ] || exit 1
+exit 0

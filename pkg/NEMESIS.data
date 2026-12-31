@@ -1,0 +1,36 @@
+[nemesis]
+version=1.3
+id=toucheat.aa.dpi
+name=AA DPI and CarPlay
+type=application
+package-version=0.2.2
+short-desc="Independent Android Auto DPI and CarPlay scaling."
+detailed-desc="With EPP 4.x installed, this app controls Android Auto DPI and CarPlay scale. EPP scaling values are ignored until you remove this app. Other EPP settings stay separate. Reconnect Android Auto or restart the head unit for CarPlay."
+os=any
+models=any
+depends=usb-handler@>=1.17.4,projection.carplay-aa@>=1.0.31
+
+[app.0]
+kind=apk
+path=app/Dpi.apk
+package=kr.aa.d
+component=kr.aa.d/kr.aa.d.Main
+
+[patch.1]
+target=/system/app/HKMC_GPM.odex
+engine=exec
+tool=bin/lp-dpi
+
+[patch.2]
+target=/system/app/HKMC_DiPO.odex
+engine=exec
+tool=bin/lp-dpi
+args=cp
+stop=com.daudio.app.dipo
+
+[patch.3]
+target=/system/lib/libCarPlayCore.so
+engine=exec
+tool=bin/lp-dpi
+args=core
+stop=com.daudio.app.dipo

@@ -1,0 +1,13 @@
+/tools/
+/build/
+/dist/
+/pkg/app/
+/pkg/files/
+/usb/packages/
+*.p12
+*.jks
+*.keystore
+*.class
+*.apk
+*.dex
+*.zip
