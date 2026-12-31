@@ -19,7 +19,7 @@ jobs:
           usb=AA-DPI-CarPlay-0.2.4-USB.zip
           store=toucheat.aa.dpi-0.2.4.zip
           for f in "$usb" "$store"; do
-            gh api "repos/$GITHUB_REPOSITORY/contents/release/$f?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$f"
+            gh api "repos/$GITHUB_REPOSITORY/contents/release/$f?ref=$GITHUB_SHA" --jq '.content' | base64 --decode > "$f"
           done
           echo "a59f16d9ca94922c5e8e54eb86a1ead71fdb7fa252f85c5b9adabb1489c0d36e  $usb" | sha256sum -c -
           echo "3885567774635fca9e3d805c48f49d3ca00f8ce77876b228245111d27a28432d  $store" | sha256sum -c -
