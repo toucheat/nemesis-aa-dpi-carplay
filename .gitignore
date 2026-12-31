@@ -2,7 +2,8 @@
 /build/
 /dist/
 /pkg/app/
-/pkg/files/
+/pkg/files/*
+!/pkg/files/icon.png
 /usb/packages/
 *.p12
 *.jks

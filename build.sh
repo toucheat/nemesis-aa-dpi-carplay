@@ -27,7 +27,10 @@ ecj -1.8 -cp "build/app:$android:tools/sign.jar" -d build Sign.java Steps.java
 java -cp "build:build/app:$android" kr.aa.d.Steps
 java -cp tools/dx-1.7.jar com.android.dx.command.Main --dex --output=pkg/files/tool.jar build/tool
 java -cp tools/dx-1.7.jar com.android.dx.command.Main --dex --output=build/classes.dex build/app
-tools/aapt2 link -I "$android" --manifest AndroidManifest.xml -o unsigned.apk
+mkdir -p build/res/drawable-nodpi
+cp pkg/files/icon.png build/res/drawable-nodpi/icon.png
+tools/aapt2 compile --dir build/res -o build/resources.zip
+tools/aapt2 link -I "$android" --manifest AndroidManifest.xml -o unsigned.apk build/resources.zip
 zip -qj unsigned.apk build/classes.dex
 if [[ ! -e build/key.p12 && ! -e build/pass ]]; then
   openssl rand -hex 24 > build/pass
@@ -40,7 +43,9 @@ out="AA-DPI-CarPlay-$version-USB.zip"
 rm -f usb/packages/toucheat.aa.dpi.zip "dist/$out"
 chmod 755 pkg/bin/lp-dpi
 chmod 644 pkg/app/Dpi.apk pkg/files/tool.jar
-(cd pkg && zip -Xq ../usb/packages/toucheat.aa.dpi.zip NEMESIS.data bin/lp-dpi files/tool.jar app/Dpi.apk)
+(cd pkg && zip -Xq ../usb/packages/toucheat.aa.dpi.zip NEMESIS.data bin/lp-dpi files/tool.jar files/icon.png app/Dpi.apk)
 (cd usb && zip -Xq "../dist/$out" NEMESIS.data packages/toucheat.aa.dpi.zip)
 unzip -t "dist/$out"
-sha256sum "dist/$out"
+cp usb/packages/toucheat.aa.dpi.zip "dist/toucheat.aa.dpi-$version.zip"
+unzip -t "dist/toucheat.aa.dpi-$version.zip"
+sha256sum "dist/$out" "dist/toucheat.aa.dpi-$version.zip"
