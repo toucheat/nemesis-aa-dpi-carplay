@@ -49,7 +49,7 @@ public class Tool {
   check((key==0||s(key-1).compareTo(path)<0)&&s(key+1).compareTo(path)>0&&s(key).length()==path.length());
   System.arraycopy(path.getBytes("UTF-8"),0,b,pos(key),path.length());
   // charAt(0) represents the requested DPI. Invalid or missing input defaults to 240.
-  int[] code={0x113,168,0x1034,10,0x113,312,0x1036,6,0,0,0,15,19,240,15};
+  int[] code={0x113,90,0x1034,10,0x113,312,0x1036,6,0,0,0,15,19,240,15};
   for(int j=0;j<code.length;j++)put(p+28+j*2,code[j]);
   if(cp){
    int k=-1;for(int j=1;j<i(d+56)-1;j++)if(s(j).equals("carplay_scale")){k=j;break;}

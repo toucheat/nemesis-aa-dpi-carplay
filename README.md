@@ -4,14 +4,14 @@
 
 Adjust Android Auto DPI and Apple CarPlay scale independently on a Gen5W head unit. Each tab saves its own value. All controls work by touch, with no keyboard required.
 
-[Download the USB installer](https://github.com/toucheat/nemesis-aa-dpi-carplay/releases/download/v0.2.3/AA-DPI-CarPlay-0.2.3-USB.zip) · [Releases](https://github.com/toucheat/nemesis-aa-dpi-carplay/releases)
+[Download the USB installer](https://github.com/toucheat/nemesis-aa-dpi-carplay/releases/download/v0.2.4/AA-DPI-CarPlay-0.2.4-USB.zip) · [Releases](https://github.com/toucheat/nemesis-aa-dpi-carplay/releases)
 
 ## Requirements
 
 - [NEMESIS](https://github.com/xwtk/hmg_nemesis) with USB Handler 1.17.4 or later
 - [Wireless CarPlay and Improved Android Auto](https://github.com/xwtk/projection.carplay-aa) 1.0.31, installed first
 
-The LivePatch tools check the layout used by Improved 1.0.31. A change in firmware or a newer Improved build can prevent installation. Version 0.2.3 has been tested locally with extracted scaling logic. In-car compatibility remains unverified.
+The LivePatch tools check the layout used by Improved 1.0.31. A change in firmware or a newer Improved build can prevent installation. Version 0.2.4 has been tested locally with extracted scaling logic. In-car compatibility remains unverified.
 
 ## Install and adjust
 
@@ -22,10 +22,10 @@ The LivePatch tools check the layout used by Improved 1.0.31. A change in firmwa
 
 | Setting | Range | Default | After applying |
 | --- | --- | --- | --- |
-| Android Auto | 168–312 DPI | 240 DPI | Reconnect Android Auto |
+| Android Auto | 90–312 DPI | 240 DPI | Reconnect Android Auto |
 | CarPlay | 70–130% | 100% | Restart the head unit |
 
-Presets cover 70%, 80%, 90% and 100%. Use the buttons for intermediate values and larger sizes. From 182 DPI, **+5** selects 185 and **+10** selects 190. The **−1** and **+1** buttons fine-tune the value. The interface automatically selects Korean or English from the firmware region.
+Presets cover 70%, 80%, 90% and 100%. Use the buttons for the full range, including 90 DPI on Android Auto. Low values can make labels and touch controls very small. Check readability while parked. From 182 DPI, **+5** selects 185 and **+10** selects 190. The **−1** and **+1** buttons fine-tune the value. The interface automatically selects Korean or English from the firmware region.
 
 ## Enhanced Phone Projection
 
@@ -33,8 +33,8 @@ EPP 4.x is optional. While this package is installed, its saved sizes take prior
 
 ## Package files
 
-- `toucheat.aa.dpi-0.2.3.zip` is the NEMESIS Store package. Its root descriptor contains the package ID and icon path.
-- `AA-DPI-CarPlay-0.2.3-USB.zip` wraps the same package for USB installation.
+- `toucheat.aa.dpi-0.2.4.zip` is the NEMESIS Store package. Its root descriptor contains the package ID and icon path.
+- `AA-DPI-CarPlay-0.2.4-USB.zip` wraps the same package for USB installation.
 
 ## How it works
 

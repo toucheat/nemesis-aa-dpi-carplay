@@ -3,7 +3,7 @@ public class Steps{
  public static void main(String[] args){
  int count=0;
  for(int t=0;t<=1;t++){
- int lo=t==0?168:70,hi=t==0?312:130;
+ int lo=t==0?90:70,hi=t==0?312:130;
  for(int n=lo;n<=hi;n++)for(int dir:Main.increments){
  int delta=dir>0?1:-1,w=n+delta;while(w%Math.abs(dir)!=0)w+=delta;
  if(w<lo||w>hi)w=n;

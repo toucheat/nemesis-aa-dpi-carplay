@@ -95,7 +95,7 @@ public class Main extends Activity implements View.OnClickListener {
   BufferedReader r=new BufferedReader(new InputStreamReader(openFileInput(file(i)),"UTF-8"));
   String key=i==0?"aa_scale=":"carplay_scalf=";
   try{String s;while((s=r.readLine())!=null)if(s.startsWith(key)&&s.length()==key.length()+1){
-   int n=s.charAt(key.length());if(i==0?n>=168&&n<=312:n>=70&&n<=130)return n;
+   int n=s.charAt(key.length());if(i==0?n>=90&&n<=312:n>=70&&n<=130)return n;
   }throw new IOException();}finally{r.close();}
  }
  static String encode(int i,int val){
@@ -116,7 +116,7 @@ public class Main extends Activity implements View.OnClickListener {
  static int step(int i,int n,int dir){
   int size=Math.abs(dir);
   int next=dir<0?(n-1)/size*size:(n/size+1)*size;
-  return next<(i==0?168:70)||next>(i==0?312:130)?n:next;
+  return next<(i==0?90:70)||next>(i==0?312:130)?n:next;
  }
  void update(String msg){
   boolean car=tab==1;int val=draft[tab];String unit=car?"%":" DPI";
