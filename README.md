@@ -9,9 +9,9 @@ Adjust Android Auto DPI and Apple CarPlay scale independently on a Gen5W head un
 ## Requirements
 
 - [NEMESIS](https://github.com/xwtk/hmg_nemesis) with USB Handler 1.17.4 or later
-- [Wireless CarPlay and Improved Android Auto](https://github.com/xwtk/projection.carplay-aa) 1.0.31, installed first
+- [Wireless CarPlay and Improved Android Auto](https://github.com/xwtk/projection.carplay-aa) **1.0.31 or later**. Install Improved before AA DPI & CarPlay.
 
-The LivePatch tools check the layout used by Improved 1.0.31. A change in firmware or a newer Improved build can prevent installation. Version 0.2.5 passed an in-car test. Compatibility can still vary across firmware builds.
+There is no upper version limit for Improved. LivePatch checks the scaling code during installation, so compatibility depends on the installed firmware and Improved build. AA DPI & CarPlay 0.2.5 passed an in-car test.
 
 ## Install and adjust
 
@@ -38,7 +38,7 @@ EPP 4.x is optional. While this package is installed, its saved sizes take prior
 
 ## Installation fix in 0.2.5
 
-Thanks to [@FuzzyMistborn](https://github.com/FuzzyMistborn) for reporting the 2022 IONIQ 5 installation failure and sharing a working fix in [PR #1](https://github.com/toucheat/nemesis-aa-dpi-carplay/pull/1). If you saw `unsupported input. Check Improved 1.0.31 and patch order.` with Improved already installed, retry with 0.2.5. The installer now selects a compatible path automatically and reports which check failed if the input is unsupported.
+Thanks to [@FuzzyMistborn](https://github.com/FuzzyMistborn) for reporting the 2022 IONIQ 5 installation failure and sharing a working fix in [PR #1](https://github.com/toucheat/nemesis-aa-dpi-carplay/pull/1). If an earlier version reported `unsupported input` even though Improved was already installed, retry with AA DPI & CarPlay 0.2.5. The installer now selects a compatible path automatically and reports which check failed if the input is unsupported.
 
 ## How it works
 
