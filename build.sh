@@ -41,9 +41,9 @@ java -cp build:tools/sign.jar Sign
 version=$(sed -n 's/^package-version=//p' pkg/NEMESIS.data)
 out="AA-DPI-CarPlay-$version-USB.zip"
 rm -f usb/packages/toucheat.aa.dpi.zip "dist/$out"
-chmod 755 pkg/bin/lp-dpi
+chmod 755 pkg/bin/lp-dpi pkg/scripts/*.sh
 chmod 644 pkg/app/Dpi.apk pkg/files/tool.jar
-(cd pkg && zip -Xq ../usb/packages/toucheat.aa.dpi.zip NEMESIS.data bin/lp-dpi files/tool.jar files/icon.png app/Dpi.apk)
+(cd pkg && zip -Xq ../usb/packages/toucheat.aa.dpi.zip NEMESIS.data bin/lp-dpi scripts/post.sh scripts/remove.sh files/tool.jar files/icon.png app/Dpi.apk)
 (cd usb && zip -Xq "../dist/$out" NEMESIS.data packages/toucheat.aa.dpi.zip)
 unzip -t "dist/$out"
 cp usb/packages/toucheat.aa.dpi.zip "dist/toucheat.aa.dpi-$version.zip"

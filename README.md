@@ -4,14 +4,14 @@
 
 Adjust Android Auto DPI and Apple CarPlay scale independently on a Gen5W head unit. Each tab saves its own value. All controls work by touch, with no keyboard required.
 
-[Download the USB installer](https://github.com/toucheat/nemesis-aa-dpi-carplay/releases/download/v0.2.4/AA-DPI-CarPlay-0.2.4-USB.zip) · [Releases](https://github.com/toucheat/nemesis-aa-dpi-carplay/releases)
+[Download the USB installer](https://github.com/toucheat/nemesis-aa-dpi-carplay/releases/download/v0.2.5/AA-DPI-CarPlay-0.2.5-USB.zip) · [Release notes](https://github.com/toucheat/nemesis-aa-dpi-carplay/releases/tag/v0.2.5)
 
 ## Requirements
 
 - [NEMESIS](https://github.com/xwtk/hmg_nemesis) with USB Handler 1.17.4 or later
 - [Wireless CarPlay and Improved Android Auto](https://github.com/xwtk/projection.carplay-aa) 1.0.31, installed first
 
-The LivePatch tools check the layout used by Improved 1.0.31. A change in firmware or a newer Improved build can prevent installation. Version 0.2.4 has been tested locally with extracted scaling logic. In-car compatibility remains unverified.
+The LivePatch tools check the layout used by Improved 1.0.31. A change in firmware or a newer Improved build can prevent installation. Version 0.2.5 passed an in-car test. Compatibility can still vary across firmware builds.
 
 ## Install and adjust
 
@@ -33,10 +33,16 @@ EPP 4.x is optional. While this package is installed, its saved sizes take prior
 
 ## Package files
 
-- `toucheat.aa.dpi-0.2.4.zip` is the NEMESIS Store package. Its root descriptor contains the package ID and icon path.
-- `AA-DPI-CarPlay-0.2.4-USB.zip` wraps the same package for USB installation.
+- `toucheat.aa.dpi-0.2.5.zip` is the NEMESIS Store package. Its root descriptor contains the package ID and icon path.
+- `AA-DPI-CarPlay-0.2.5-USB.zip` wraps the same package for USB installation.
+
+## Installation fix in 0.2.5
+
+Thanks to [@FuzzyMistborn](https://github.com/FuzzyMistborn) for reporting the 2022 IONIQ 5 installation failure and sharing a working fix in [PR #1](https://github.com/toucheat/nemesis-aa-dpi-carplay/pull/1). If you saw `unsupported input. Check Improved 1.0.31 and patch order.` with Improved already installed, retry with 0.2.5. The installer now selects a compatible path automatically and reports which check failed if the input is unsupported.
 
 ## How it works
+
+Version 0.2.5 checks each DEX string table before selecting a path. Installation sets up two symbolic links under `/data/nemesis/epp` (`settingA` and `settingC`) pointing to the app files. Each patch uses its original direct path when possible, or the corresponding link if required for sorted strings. Uninstall removes only links pointing to this app. If neither path fits, installation stops with the failing stage.
 
 NEMESIS applies three LivePatch steps after Improved. The Android Auto patch targets `HKMC_GPM.odex`. The CarPlay patches target `HKMC_DiPO.odex` and `libCarPlayCore.so`. The patch tool writes to NEMESIS output files and leaves the original system files intact. This repository contains no vehicle firmware or Improved binaries.
 

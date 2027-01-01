@@ -1,8 +1,10 @@
 #!/system/bin/sh
 mode=aa
 if [ "$#" -eq 3 ]; then mode="$1"; shift; fi
-[ "$#" -eq 2 ] || exit 1
-[ -r "$1" ] && [ -s files/tool.jar ] || exit 1
+fail(){ echo "AA DPI [$mode]: $1"; exit 1; }
+[ "$#" -eq 2 ] || fail "expected input and output"
+[ -r "$1" ] || fail "unreadable patch input"
+[ -s files/tool.jar ] || fail "missing tool.jar"
 case "$2" in /system/*) exit 1;; esac
 if [ -z "${BOOTCLASSPATH:-}" ]; then
  while read a b c; do
@@ -12,9 +14,10 @@ fi
 [ -n "${BOOTCLASSPATH:-}" ] || exit 1
 export BOOTCLASSPATH
 D="$PWD/aa-dpi.$$"
-mkdir "$D" || exit 1
+mkdir "$D" || fail "cannot create working directory"
 trap 'rm -rf "$D"' EXIT
-mkdir "$D/dalvik-cache" || exit 1
+mkdir "$D/dalvik-cache" || fail "cannot create Dalvik cache"
 ANDROID_DATA="$D" /system/bin/dalvikvm -Xmx64m -cp files/tool.jar Tool "$1" "$2" "$mode"
-[ "$?" -eq 0 ] && [ -s "$2" ] || exit 1
+[ "$?" -eq 0 ] || exit 1
+[ -s "$2" ] || fail "missing patch output"
 exit 0
