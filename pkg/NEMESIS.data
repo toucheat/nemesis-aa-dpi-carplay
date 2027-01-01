@@ -4,10 +4,10 @@ id=toucheat.aa.dpi
 name=AA DPI and CarPlay
 favicon=files/icon.png
 type=application
-package-version=0.2.5
+package-version=0.2.6
 short-desc="Set Android Auto DPI and CarPlay scale independently."
 detailed-desc="Choose a preset or fine-tune each display in steps of 1, 5 or 10. Apply each tab separately. Reconnect Android Auto or restart the head unit for CarPlay. With EPP 4.x, this app controls scaling until removed. Other EPP settings stay separate."
-changelog="Adapt scaling paths to firmware and report patch errors."
+changelog="New icon for the NEMESIS Store and Android app."
 os=any
 models=any
 depends=usb-handler@>=1.17.4,projection.carplay-aa@>=1.0.31
