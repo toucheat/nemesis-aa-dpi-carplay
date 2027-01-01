@@ -1,0 +1,38 @@
+name: Publish signed 0.2.6 packages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-026.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'toucheat/nemesis-aa-dpi-carplay'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify signed archives and publish v0.2.6
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          usb=AA-DPI-CarPlay-0.2.6-USB.zip
+          store=toucheat.aa.dpi-0.2.6.zip
+          for f in "$usb" "$store"; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/release/$f?ref=$GITHUB_SHA" --jq '.content' | base64 --decode > "$f"
+          done
+          echo "25aaf917ff0c83479eed156565b66bce65d21901261ef8282df7a66a23c6a54c  $usb" | sha256sum -c -
+          echo "c3c4881122a89871974d6adae8722dc2ff5f4fa9829db8361b18fd23f932f39d  $store" | sha256sum -c -
+          unzip -p "$usb" packages/toucheat.aa.dpi.zip | cmp - "$store"
+          cat > notes.md <<'NOTES'
+          New icon for the NEMESIS Store and the head unit launcher. If you already use 0.2.5, updating is optional. The scaling controls, LivePatch behavior and requirements are unchanged.
+          
+          ### Downloads
+          
+          - **USB installation** — Extract `AA-DPI-CarPlay-0.2.6-USB.zip` to the USB drive root.
+          - **NEMESIS Store submission** — Use `toucheat.aa.dpi-0.2.6.zip` as-is.
+          
+          Both archives contain the same signed package. Install Wireless CarPlay and Improved Android Auto 1.0.31 or later first. EPP 4.x remains optional.
+          NOTES
+          gh release create v0.2.6 "$usb" "$store" --repo "$GITHUB_REPOSITORY" --target 306da105fe3d8d699f5a82b2c77ea031ecf52567 --title 'AA DPI & CarPlay 0.2.6' --notes-file notes.md --latest
+          gh release view v0.2.6 --repo "$GITHUB_REPOSITORY" --json assets,url
