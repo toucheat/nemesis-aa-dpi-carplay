@@ -1,5 +1,3 @@
-<img src="pkg/files/icon.png" width="88" alt="AA DPI and CarPlay">
-
 # AA DPI & CarPlay
 
 Adjust Android Auto DPI and Apple CarPlay scale independently on a Gen5W head unit. Each tab saves its own value. All controls work by touch, with no keyboard required.
